@@ -13,3 +13,9 @@ This repository contains my beginner-level C programming practice.
 
 ## Author
 Raja Shree
+
+## Sample Input
+10 20
+
+## Sample Output
+Sum = 30

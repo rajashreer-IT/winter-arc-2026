@@ -1,0 +1,52 @@
+[
+  {
+    "word": "Algorithm",
+    "meaning": "An algorithm is a step-by-step procedure used to solve a problem or complete a task.",
+    "example": "A recipe is like an algorithm because it gives step-by-step instructions to prepare food."
+  },
+  {
+    "word": "Variable",
+    "meaning": "A variable is a named storage location used to hold data in a program.",
+    "example": "In JavaScript, let age = 18 stores the value 18 in a variable named age."
+  },
+  {
+    "word": "Network",
+    "meaning": "A network is a group of connected computers or devices that can share information.",
+    "example": "Computers connected through Wi-Fi form a network."
+  },
+  {
+    "word": "Database",
+    "meaning": "A database is an organized collection of data that can be stored, managed and retrieved.",
+    "example": "A college database stores student names, roll numbers and marks."
+  },
+  {
+    "word": "Software",
+    "meaning": "Software is a collection of programs and instructions that tell a computer what to do.",
+    "example": "Google Chrome is software used to browse websites."
+  },
+  {
+    "word": "Function",
+    "meaning": "A function is a reusable block of code designed to perform a specific task.",
+    "example": "A function named add() can add two numbers."
+  },
+  {
+    "word": "Internet",
+    "meaning": "The Internet is a worldwide network that connects computers and devices to share information.",
+    "example": "We use the Internet to visit websites and send emails."
+  },
+  {
+    "word": "Hardware",
+    "meaning": "Hardware refers to the physical parts of a computer that we can see and touch.",
+    "example": "A keyboard, monitor and CPU are computer hardware."
+  },
+  {
+    "word": "Compiler",
+    "meaning": "A compiler is a program that translates source code into another form, commonly machine code.",
+    "example": "GCC is a compiler used to compile C programs."
+  },
+  {
+    "word": "Bug",
+    "meaning": "A bug is an error or problem in a program that causes it to behave incorrectly.",
+    "example": "A calculator showing the wrong answer because of a coding mistake has a bug."
+  }
+]

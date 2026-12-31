@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +13,7 @@ body {
     text-align: center;
     padding: 30px 15px;
 }
+
 .card {
     background: white;
     color: #172033;
@@ -22,9 +22,11 @@ body {
     padding: 25px;
     border-radius: 18px;
 }
+
 h1 { color: #63a4ff; }
 h2 { color: #174ea6; }
 p { line-height: 1.6; }
+
 button {
     background: #174ea6;
     color: white;
@@ -33,72 +35,120 @@ button {
     border-radius: 8px;
     font-size: 16px;
     margin-top: 15px;
+    cursor: pointer;
 }
-#status { font-size: 13px; color: #555; }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#status {
+    font-size: 13px;
+    color: #555;
+    margin-top: 15px;
+}
 </style>
 </head>
 
 <body>
 
 <div class="card">
+
     <h1>Tech Word of the Day</h1>
-    <p>Learn one new word every day!</p>
+    <p>Learn one new IT word every day!</p>
 
-    <h2 id="word">Algorithm</h2>
-    <p id="meaning">A step-by-step method to solve a problem.</p>
-    <p id="example">Example: Following steps to make tea is an algorithm.</p>
+    <h2 id="word">Loading...</h2>
 
-    <button onclick="getWord()">Get Another Word</button>
-    <p id="status">Ready to learn?</p>
+    <p id="meaning">Please wait...</p>
+
+    <p id="example"></p>
+
+    <button id="nextButton" onclick="getWord()" disabled>
+        Get Another Word
+    </button>
+
+    <p id="status">Loading IT words...</p>
+
 </div>
 
 <script>
-const words = [
-    "database",
-    "network",
-    "variable",
-    "computer",
-    "software",
-    "algorithm",
-    "program",
-    "internet",
-    "function",
-    "memory"
-];
 
-async function getWord() {
-    const word = words[Math.floor(Math.random() * words.length)];
+let words = [];
+let currentIndex = -1;
 
-    document.getElementById("word").textContent = word;
-    document.getElementById("meaning").textContent = "Loading meaning...";
-    document.getElementById("example").textContent = "";
-    document.getElementById("status").textContent = "Fetching from internet...";
+// Fetch API loads data from our JSON file
+async function loadWords() {
+
+    const status = document.getElementById("status");
+    const button = document.getElementById("nextButton");
 
     try {
-        const response = await fetch(
-            "https://api.dictionaryapi.dev/api/v2/entries/en/" + word
-        );
+
+        const response = await fetch("words.json");
 
         if (!response.ok) {
-            throw new Error("Word not found");
+            throw new Error("Unable to load words");
         }
 
-        const data = await response.json();
-        const meaning = data[0].meanings[0].definitions[0].definition;
+        words = await response.json();
 
-        document.getElementById("meaning").textContent = meaning;
-        document.getElementById("example").textContent =
-            "New word: " + word;
+        if (!Array.isArray(words) || words.length === 0) {
+            throw new Error("No words found");
+        }
 
-        document.getElementById("status").textContent =
-            "Meaning loaded successfully!";
+        button.disabled = false;
+        getWord();
+
     } catch (error) {
+
+        document.getElementById("word").textContent = "Oops!";
         document.getElementById("meaning").textContent =
-            "Meaning could not be loaded. Please try again.";
-        document.getElementById("status").textContent =
-            "Check your internet connection.";
+            "Unable to load IT words. Please try again later.";
+
+        document.getElementById("example").textContent = "";
+        status.textContent = "Error loading words.json";
+        button.disabled = true;
+
+        console.error(error);
     }
 }
+
+// Display a random IT word
+function getWord() {
+
+    if (words.length === 0) return;
+
+    let randomIndex;
+
+    if (words.length === 1) {
+        randomIndex = 0;
+    } else {
+        do {
+            randomIndex = Math.floor(Math.random() * words.length);
+        } while (randomIndex === currentIndex);
+    }
+
+    currentIndex = randomIndex;
+
+    const selectedWord = words[currentIndex];
+
+    document.getElementById("word").textContent =
+        selectedWord.word;
+
+    document.getElementById("meaning").textContent =
+        selectedWord.meaning;
+
+    document.getElementById("example").textContent =
+        "Example: " + selectedWord.example;
+
+    document.getElementById("status").textContent =
+        "Ready to learn!";
+}
+
+// Start loading words
+loadWords();
+
 </script>
 
 </body>
